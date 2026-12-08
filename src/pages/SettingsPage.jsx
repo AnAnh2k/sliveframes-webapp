@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { Check, Copy, Database, KeyRound, Mail, Monitor, RefreshCw, ShieldCheck } from "lucide-react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useToast } from "../context/ToastContext.jsx";
-import { adminApi } from "../services/api.js";
+import { adminApi, getApiBaseUrl } from "../services/api.js";
 import { fmtDateTime } from "../utils/format.js";
 
 function CopyBlock({ label, code }) {
@@ -216,7 +216,10 @@ export function SettingsPage() {
               </div>
             </div>
           </div>
-          <CopyBlock label="URL kết nối từ Desktop App (local)" code="http://localhost:4500/api" />
+          <CopyBlock
+            label="URL kết nối từ Desktop App (SLIVEFRAMES_API_URL)"
+            code={health?.publicApiUrl || getApiBaseUrl() || `${window.location.origin}/api`}
+          />
           <CopyBlock label="Tạo dữ liệu mẫu test Admin (chạy ở sliveframes-backend)" code="npm run seed:demo" />
         </div>
 
