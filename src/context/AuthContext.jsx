@@ -49,18 +49,8 @@ export function AuthProvider({ children }) {
     return res.user;
   }, []);
 
-  const loginWithOtp = useCallback(async (email, otp) => {
-    const res = await adminApi.verifyLoginOtp(email, otp);
-    if (res.user?.role !== "admin") {
-      throw new Error("Tài khoản này không có quyền Quản trị viên (Admin).");
-    }
-    setStoredToken(res.token);
-    setUser(res.user);
-    return res.user;
-  }, []);
-
   return (
-    <AuthContext.Provider value={{ user, loading, login, loginWithOtp, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout }}>
       {children}
     </AuthContext.Provider>
   );

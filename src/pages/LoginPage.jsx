@@ -6,11 +6,11 @@ import { useToast } from "../context/ToastContext.jsx";
 import { adminApi } from "../services/api.js";
 
 export function LoginPage() {
-  const { login, loginWithOtp } = useAuth();
+  const { login } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
 
-  const [mode, setMode] = useState("password"); // 'password' | 'otp' | 'forgot'
+  const [mode, setMode] = useState("password"); // 'password' | 'forgot'
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPwd, setShowPwd] = useState(false);
@@ -27,14 +27,6 @@ export function LoginPage() {
 
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [apiStatus, setApiStatus] = useState("checking");
-
-  useEffect(() => {
-    adminApi
-      .health()
-      .then((res) => setApiStatus(res.dbState === "connected" ? "ok" : "warn"))
-      .catch(() => setApiStatus("off"));
-  }, []);
 
   useEffect(() => {
     if (cooldown <= 0) return undefined;
@@ -60,38 +52,6 @@ export function LoginPage() {
       navigate("/", { replace: true });
     } catch (err) {
       setError(err.message || "Đăng nhập thất bại.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleRequestLoginOtp = async (e) => {
-    if (e) e.preventDefault();
-    setError("");
-    setSubmitting(true);
-    try {
-      const res = await adminApi.requestLoginOtp(email.trim());
-      setOtpSent(true);
-      setDevOtpHint(res.devOtp || "");
-      setCooldown(Number(res.retryAfterSec || 60));
-      toast.success("Đã gửi mã OTP tới email của bạn.");
-    } catch (err) {
-      setError(err.message || "Không gửi được mã OTP.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleVerifyLoginOtp = async (e) => {
-    e.preventDefault();
-    setError("");
-    setSubmitting(true);
-    try {
-      const user = await loginWithOtp(email.trim(), otp.trim());
-      toast.success(`Chào mừng ${user.fullName} đã đăng nhập!`);
-      navigate("/", { replace: true });
-    } catch (err) {
-      setError(err.message || "Xác thực OTP thất bại.");
     } finally {
       setSubmitting(false);
     }
@@ -152,28 +112,23 @@ export function LoginPage() {
             Theo dõi chính xác từng tài khoản đã tạo bao nhiêu video từ ứng dụng desktop SliveFrames,
             cấp hạn mức, khóa tài khoản vi phạm và xuất báo cáo CSV chỉ trong một chạm.
           </p>
-          <div className={`login-health-pill health-${apiStatus}`}>
-            <span className="health-dot" />
-            <span>
-              {apiStatus === "ok"
-                ? "Backend & MongoDB đang sẵn sàng"
-                : apiStatus === "warn"
-                  ? "Backend đang chạy (chưa kết nối MongoDB)"
-                  : apiStatus === "checking"
-                    ? "Đang kiểm tra kết nối Backend..."
-                    : "Chưa kết nối được Backend API (cổng 4500)"}
-            </span>
-          </div>
         </div>
 
         <div className="login-card">
           <div className="login-brand">
             <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
-              <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#sfLogin)" />
-              <path d="M9.5 7.75L16.5 12L9.5 16.25V7.75Z" fill="#FFFFFF" />
+              <rect x="1.5" y="1.5" width="21" height="21" rx="5.8" fill="url(#sfLogin)" />
+              <path
+                d="M 15.35 8.15 C 14.65 6.75 13.35 6.35 11.85 6.35 C 9.75 6.35 8.45 7.35 8.45 8.95 C 8.45 10.65 9.95 11.35 12.15 11.95 C 14.35 12.55 15.75 13.35 15.75 15.10 C 15.75 16.85 14.25 17.75 11.95 17.75 C 10.30 17.75 9.00 17.15 8.40 15.85"
+                stroke="#FFFFFF"
+                strokeWidth="2.84"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
               <defs>
-                <linearGradient id="sfLogin" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <linearGradient id="sfLogin" x1="1.5" y1="1.5" x2="22.5" y2="22.5" gradientUnits="userSpaceOnUse">
                   <stop stopColor="#2563EB" />
+                  <stop offset="0.5" stopColor="#3B55EB" />
                   <stop offset="1" stopColor="#4F46E5" />
                 </linearGradient>
               </defs>
@@ -188,29 +143,12 @@ export function LoginPage() {
             </div>
           </div>
 
-          {mode !== "forgot" ? (
-            <div className="login-mode-tabs">
-              <button
-                type="button"
-                className={`login-mode-btn ${mode === "password" ? "active" : ""}`}
-                onClick={() => switchMode("password")}
-              >
-                Mật khẩu
-              </button>
-              <button
-                type="button"
-                className={`login-mode-btn ${mode === "otp" ? "active" : ""}`}
-                onClick={() => switchMode("otp")}
-              >
-                OTP Email
-              </button>
-            </div>
-          ) : (
+          {mode === "forgot" ? (
             <button type="button" className="back-link-btn" onClick={() => switchMode("password")}>
               <ArrowLeft size={14} />
               <span>Quay lại đăng nhập</span>
             </button>
-          )}
+          ) : null}
 
           {error ? <div className="alert-error">{error}</div> : null}
 
@@ -268,75 +206,6 @@ export function LoginPage() {
 
               <button type="submit" className="btn-primary full-width" disabled={submitting}>
                 {submitting ? "Đang xác thực..." : "Đăng nhập vào Dashboard"}
-              </button>
-            </form>
-          ) : null}
-
-          {mode === "otp" ? (
-            <form
-              className="login-form-stack"
-              onSubmit={otpSent ? handleVerifyLoginOtp : handleRequestLoginOtp}
-            >
-              <label className="field-label">
-                <span>Email quản trị viên</span>
-                <div className="input-icon-wrap">
-                  <Mail size={16} />
-                  <input
-                    type="email"
-                    required
-                    disabled={otpSent}
-                    placeholder="admin@sliveframes.local"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
-                </div>
-              </label>
-
-              {otpSent ? (
-                <>
-                  <label className="field-label">
-                    <span>Mã OTP 6 chữ số (đã gửi tới email)</span>
-                    <input
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={6}
-                      required
-                      className="otp-input"
-                      placeholder="••••••"
-                      value={otp}
-                      onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                    />
-                  </label>
-                  <div className="login-aux-row">
-                    <button
-                      type="button"
-                      className="text-link-btn"
-                      onClick={() => {
-                        setOtpSent(false);
-                        setOtp("");
-                        setDevOtpHint("");
-                      }}
-                    >
-                      Đổi email khác
-                    </button>
-                    <button
-                      type="button"
-                      className="text-link-btn"
-                      disabled={cooldown > 0 || submitting}
-                      onClick={() => handleRequestLoginOtp()}
-                    >
-                      {cooldown > 0 ? `Gửi lại sau ${cooldown}s` : "Gửi lại mã OTP"}
-                    </button>
-                  </div>
-                </>
-              ) : null}
-
-              <button type="submit" className="btn-primary full-width" disabled={submitting}>
-                {submitting
-                  ? "Đang xử lý..."
-                  : otpSent
-                    ? "Xác nhận OTP & Đăng nhập"
-                    : "Gửi mã OTP qua Email"}
               </button>
             </form>
           ) : null}
@@ -426,10 +295,6 @@ export function LoginPage() {
               </button>
             </form>
           ) : null}
-
-          <div className="login-hint">
-            Mặc định sau khi seed: <code>admin@sliveframes.local</code> / <code>Admin@123456</code>
-          </div>
         </div>
       </div>
     </div>

@@ -121,10 +121,6 @@ function uploadReleaseExe(file, meta = {}, onProgress) {
 export const adminApi = {
   health: () => apiRequest("/api/health", { token: "" }),
   login: (payload) => apiRequest("/api/auth/login", { method: "POST", body: payload, token: "" }),
-  requestLoginOtp: (email) =>
-    apiRequest("/api/auth/login/request-otp", { method: "POST", body: { email }, token: "" }),
-  verifyLoginOtp: (email, otp) =>
-    apiRequest("/api/auth/login/verify-otp", { method: "POST", body: { email, otp }, token: "" }),
   requestForgotPasswordOtp: (email) =>
     apiRequest("/api/auth/forgot-password/request-otp", { method: "POST", body: { email }, token: "" }),
   verifyForgotPasswordOtp: (email, otp, newPassword) =>
@@ -185,6 +181,7 @@ export const adminApi = {
       body: payload,
     }),
   createRelease: (payload) => apiRequest("/api/admin/releases", { method: "POST", body: payload }),
+  inspectReleaseUrl: (url) => apiRequest("/api/admin/releases/inspect-url", { method: "POST", body: { url } }),
   uploadReleaseExe,
   updateRelease: (id, payload) =>
     apiRequest(`/api/admin/releases/${encodeURIComponent(id)}`, {

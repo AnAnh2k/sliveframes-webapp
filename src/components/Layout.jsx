@@ -88,11 +88,18 @@ export function Layout() {
           <div className="brand-box">
             <div className="brand-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#sfGrad)" />
-                <path d="M9.5 7.75L16.5 12L9.5 16.25V7.75Z" fill="#FFFFFF" />
+                <rect x="1.5" y="1.5" width="21" height="21" rx="5.8" fill="url(#sfGrad)" />
+                <path
+                  d="M 15.35 8.15 C 14.65 6.75 13.35 6.35 11.85 6.35 C 9.75 6.35 8.45 7.35 8.45 8.95 C 8.45 10.65 9.95 11.35 12.15 11.95 C 14.35 12.55 15.75 13.35 15.75 15.10 C 15.75 16.85 14.25 17.75 11.95 17.75 C 10.30 17.75 9.00 17.15 8.40 15.85"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.84"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
                 <defs>
-                  <linearGradient id="sfGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                  <linearGradient id="sfGrad" x1="1.5" y1="1.5" x2="22.5" y2="22.5" gradientUnits="userSpaceOnUse">
                     <stop stopColor="#2563EB" />
+                    <stop offset="0.5" stopColor="#3B55EB" />
                     <stop offset="1" stopColor="#4F46E5" />
                   </linearGradient>
                 </defs>

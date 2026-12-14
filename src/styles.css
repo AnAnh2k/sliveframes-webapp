@@ -186,19 +186,6 @@ code {
   color: rgba(255, 255, 255, 0.88);
 }
 
-.login-health-pill {
-  margin-top: 8px;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  align-self: flex-start;
-  padding: 7px 12px;
-  border-radius: 99px;
-  background: rgba(15, 23, 42, 0.25);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
 .login-card {
   padding: 38px 34px;
   display: flex;
@@ -215,40 +202,6 @@ code {
 
 .login-brand h1 { font-size: 21px; }
 .login-brand p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
-
-.login-hint {
-  font-size: 12px;
-  color: var(--muted);
-  text-align: center;
-}
-
-.login-mode-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 11px;
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-}
-
-.login-mode-btn {
-  border: none;
-  background: none;
-  color: var(--muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.login-mode-btn.active {
-  background: var(--surface);
-  color: var(--brand);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-}
 
 .login-form-stack {
   display: flex;
@@ -1597,3 +1550,154 @@ code {
   font-family: "JetBrains Mono", Consolas, monospace;
   font-size: 11.5px !important;
 }
+
+.url-inspect-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.url-inspect-row input {
+  flex: 1 1 260px;
+}
+
+.release-form-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.verify-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  flex-wrap: wrap;
+}
+
+.verify-banner.ok {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--emerald);
+}
+
+.verify-banner.warn {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--amber);
+}
+
+.release-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.release-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.release-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 99px;
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--brand);
+  font-size: 11.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.policy-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .policy-toggle-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.policy-toggle-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.policy-toggle-card input {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.advanced-details {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-alt);
+  padding: 10px 12px;
+}
+
+.advanced-details summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.advanced-details-body {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.modal-card.wide {
+  width: min(620px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.badge-blue {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--brand);
+}
+
+.input-hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.input-hint-row.ok { color: var(--emerald); }
+.input-hint-row.bad { color: var(--red); }
